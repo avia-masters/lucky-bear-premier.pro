@@ -73,151 +73,185 @@
 
     /* Content Styles */
     .container { max-width: 1100px; margin: 0 auto; padding: 0 var(--lb-gutter); }
-    .hero-section {
-      text-align: center;
-      padding: 140px 20px 60px;
-      background: linear-gradient(135deg, #EEF4FA 0%, #FFFFFF 100%);
-      border-radius: 32px;
-      margin-bottom: 40px;
-      border: 1px solid rgba(42, 122, 217, 0.1);
-    }
-    .hero-title {
-      font-family: var(--lb-font-display);
-      font-size: clamp(32px, 5vw, 56px);
-      color: var(--lb-c-2589FF);
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .hero-desc {
-      font-size: 20px;
-      color: var(--lb-c-25475C);
-      max-width: 700px;
-      margin: 0 auto 30px;
-      line-height: 1.6;
-    }
     
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin: 40px 0;
-    }
-    .feature-card {
-      background: #fff;
-      border: 1px solid rgba(37, 71, 92, 0.12);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 10px 30px rgba(9, 9, 28, 0.05);
-      transition: transform 0.2s;
-    }
-    .feature-card:hover { transform: translateY(-5px); border-color: var(--lb-c-2589FF); }
-    .feature-icon { font-size: 40px; margin-bottom: 16px; }
-    .feature-title { font-family: var(--lb-font-display); font-size: 22px; color: var(--lb-c-111117); margin-bottom: 12px; }
-    .feature-text { font-size: 15px; color: var(--lb-c-25475C); line-height: 1.6; }
-
-    .info-block {
-      background: #fff;
-      border-radius: 24px;
-      padding: 40px;
-      margin: 40px 0;
-      border: 1px solid rgba(37, 71, 92, 0.12);
-      box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
-    }
-    .info-block h2 {
-      font-family: var(--lb-font-display);
-      font-size: 28px;
-      color: var(--lb-c-2589FF);
-      margin-bottom: 20px;
-      text-transform: uppercase;
-    }
-    .info-block h3 {
-      font-family: var(--lb-font-display);
-      font-size: 22px;
-      color: var(--lb-c-111117);
-      margin-top: 32px;
-      margin-bottom: 12px;
-    }
-    .info-block p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--lb-c-25475C);
-      margin-bottom: 16px;
-    }
-    .info-block ul {
-      margin-bottom: 20px;
-      padding-left: 20px;
-      color: var(--lb-c-25475C);
-    }
-    .info-block li {
-      margin-bottom: 10px;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .comparison-table {
+    /* Hero with Logo Center */
+    .lb-hero-welcome {
       width: 100%;
-      border-collapse: collapse;
-      margin: 30px 0;
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 140px var(--lb-gutter) 60px;
+      box-sizing: border-box;
+      text-align: center;
+      position: relative;
     }
-    .comparison-table th, .comparison-table td {
-      padding: 16px;
-      text-align: left;
-      border-bottom: 1px solid rgba(37, 71, 92, 0.1);
+    .lb-hero-welcome__glow {
+      position: absolute; left: 50%; top: 20px; transform: translateX(-50%);
+      width: min(520px, 90%); height: 260px;
+      background: radial-gradient(ellipse at center, rgba(37, 137, 255, 0.22) 0%, rgba(37, 137, 255, 0) 70%);
+      pointer-events: none; z-index: 0;
     }
-    .comparison-table th {
-      background: #EEF4FA;
-      color: var(--lb-c-2589FF);
-      font-weight: 700;
+    .lb-hero-welcome__logo {
+      position: relative; z-index: 1; width: min(200px, 46%); height: auto;
+      margin: 0 auto 24px; filter: drop-shadow(0 14px 30px rgba(37, 137, 255, 0.25));
     }
+    .lb-hero-welcome__title {
+      position: relative; z-index: 1; margin: 0 0 16px;
+      font-family: var(--lb-font-display); font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .lb-hero-welcome__title-dark { display: block; color: var(--lb-c-111117); }
+    .lb-hero-welcome__title-blue { display: block; color: var(--lb-c-2589FF); }
+    .lb-hero-welcome__text {
+      position: relative; z-index: 1; margin: 0 auto 28px; max-width: 600px;
+      font-family: var(--lb-font-body); font-size: 18px; line-height: 1.6; color: var(--lb-c-25475C);
+    }
+    .lb-hero-welcome__buttons {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+    }
+    .lb-hero-welcome__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 32px;
+      border-radius: 999px; font-family: var(--lb-font-body); font-size: 16px; font-weight: 700;
+      text-decoration: none; transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-hero-welcome__btn:hover { transform: translateY(-2px); }
+    .lb-hero-welcome__btn--fill {
+      background: var(--lb-c-2589FF); color: var(--lb-c-FFFFFF); border: 2px solid var(--lb-c-2589FF);
+      box-shadow: 0 8px 22px rgba(37, 137, 255, 0.30);
+    }
+    .lb-hero-welcome__btn--outline {
+      background: var(--lb-c-FFFFFF); color: var(--lb-c-111117); border: 2px solid var(--lb-c-262D36);
+    }
+    .lb-hero-welcome__btn--outline:hover { border-color: var(--lb-c-2589FF); color: var(--lb-c-2589FF); }
 
     /* Slider */
-    .lb-slider-equal {
-      width: 100%;
-      overflow: hidden;
-      margin: 40px 0;
-    }
-    .lb-slider-equal__track {
-      display: flex;
-      width: max-content;
-      animation: lb-equal-scroll 40s linear infinite;
-    }
-    .lb-slider-equal__group {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      padding: 0 12px;
-      flex-shrink: 0;
-    }
+    .lb-slider-equal { width: 100%; overflow: hidden; margin: 40px 0; }
+    .lb-slider-equal__track { display: flex; width: max-content; animation: lb-equal-scroll 40s linear infinite; }
+    .lb-slider-equal__group { display: flex; align-items: center; gap: 24px; padding: 0 12px; flex-shrink: 0; }
     .lb-slider-equal__item {
-      width: 160px;
-      height: 160px;
-      border-radius: 24px;
-      flex-shrink: 0;
-      display: block;
-      overflow: hidden;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(9, 9, 28, 0.25);
+      width: 160px; height: 160px; border-radius: 24px; flex-shrink: 0; display: block;
+      overflow: hidden; text-decoration: none; box-shadow: 0 10px 24px rgba(9, 9, 28, 0.25);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .lb-slider-equal__item:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 14px 32px rgba(9, 9, 28, 0.32), 0 0 24px rgba(37, 137, 255, 0.28);
+    .lb-slider-equal__item:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 32px rgba(9, 9, 28, 0.32); }
+    .lb-slider-equal__media { width: 100%; height: 100%; display: block; object-fit: cover; }
+    @keyframes lb-equal-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+    /* Bonus Timeline */
+    .lb-bonus-light {
+      width: 100%; max-width: 980px; margin: 0 auto; padding: 0 var(--lb-gutter); box-sizing: border-box; text-align: center;
     }
-    .lb-slider-equal__media {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
+    .lb-bonus-light__title {
+      margin: 0 0 28px; font-family: var(--lb-font-display); font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1;
     }
-    @keyframes lb-equal-scroll {
-      from { transform: translate3d(0, 0, 0); }
-      to   { transform: translate3d(-50%, 0, 0); }
+    .lb-bonus-light__title-dark { color: var(--lb-c-111117); }
+    .lb-bonus-light__title-blue { color: var(--lb-c-2A7AD9); }
+    .lb-bonus-light__lead {
+      margin: 0 auto 24px; max-width: 640px; font-family: var(--lb-font-body);
+      font-size: 16px; line-height: 1.55; color: var(--lb-c-25475C);
     }
+    .lb-bonus-light__card {
+      border-radius: 32px; padding: 36px 36px 32px; background: #FFFFFF;
+      border: 1px solid rgba(42, 122, 217, 0.14); text-align: center; box-shadow: 0 18px 42px rgba(9, 9, 28, 0.10);
+    }
+    .lb-bonus-light__card-title {
+      margin: 0 0 8px; font-family: var(--lb-font-display); font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700; text-transform: uppercase; color: var(--lb-c-2A7AD9); line-height: 1.1;
+    }
+    .lb-bonus-light__steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; margin: 0 0 28px;
+    }
+    .lb-bonus-light__steps::before {
+      content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 50%; height: 2px; margin-top: -1px;
+      background: linear-gradient(90deg, var(--lb-c-2A7AD9) 0 30%, #C9D6E4 30% 100%); z-index: 0;
+    }
+    .lb-bonus-light__step {
+      position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; min-height: 176px; padding: 18px 10px 16px; border-radius: 20px;
+      background: #EEF4FA; border: 1px solid rgba(42, 122, 217, 0.12); text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-bonus-light__step:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(42, 122, 217, 0.14); }
+    .lb-bonus-light__step-top {
+      margin: 0; font-family: var(--lb-font-body); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--lb-c-25475C);
+    }
+    .lb-bonus-light__step-bottom {
+      margin: 0; font-family: var(--lb-font-body); font-size: 15px; font-weight: 700;
+      line-height: 1.3; color: var(--lb-c-111117); white-space: nowrap;
+    }
+    .lb-bonus-light__step-icon {
+      width: 64px; height: 64px; object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(26%) sepia(28%) saturate(900%) hue-rotate(176deg) brightness(0.9);
+    }
+    .lb-bonus-light__step--active {
+      background: var(--lb-c-2A7AD9); border-color: var(--lb-c-2A7AD9); box-shadow: 0 14px 30px rgba(42, 122, 217, 0.30);
+    }
+    .lb-bonus-light__step--active .lb-bonus-light__step-icon { filter: brightness(0) invert(1); }
+    .lb-bonus-light__step--active .lb-bonus-light__step-top { color: rgba(255, 255, 255, 0.85); }
+    .lb-bonus-light__step--active .lb-bonus-light__step-bottom { color: var(--lb-c-FFFFFF); }
+    .lb-bonus-light__step-fs {
+      display: inline-block; margin-top: 2px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(42, 122, 217, 0.12); color: var(--lb-c-2A7AD9);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .lb-bonus-light__step--active .lb-bonus-light__step-fs { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .lb-bonus-light__btn-wrap { display: flex; justify-content: center; }
+    .lb-bonus-light__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 36px;
+      border-radius: 999px; background: var(--lb-c-2A7AD9); color: var(--lb-c-FFFFFF);
+      font-family: var(--lb-font-body); font-size: 15px; font-weight: 700; text-transform: uppercase;
+      text-decoration: none; letter-spacing: 0.03em; box-shadow: 0 10px 24px rgba(37, 137, 255, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-bonus-light__btn:hover { transform: translateY(-1px); background: #1d6fd4; box-shadow: 0 14px 30px rgba(37, 137, 255, 0.36); }
+
+    /* Hub Sections */
+    .hub__h2 { text-align: center; margin: 40px 0 16px; font-family: var(--lb-font-display); font-size: 28px; color: var(--lb-c-111117); }
+    .hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 auto; max-width: 1100px; }
+    .hub a { display: block; padding: 16px 18px; border-radius: 12px; text-decoration: none; color: inherit;
+      border: 1px solid rgba(17, 17, 23, 0.12); background: #EEF4FF; transition: border-color .15s, transform .15s; }
+    .hub a:hover { transform: translateY(-2px); border-color: var(--lb-c-2589FF); }
+    .hub a strong { display: block; font-weight: 700; font-size: 15px; }
+    .hub a small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; opacity: .75; }
+    @media (max-width: 900px) { .hub { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .hub { grid-template-columns: 1fr; } }
+
+    /* Info Blocks */
+    .info-block {
+      background: #fff; border-radius: 24px; padding: 40px; margin: 40px 0;
+      border: 1px solid rgba(37, 71, 92, 0.12); box-shadow: 0 4px 12px rgba(9, 9, 28, 0.05);
+    }
+    .info-block h2 { font-family: var(--lb-font-display); font-size: 28px; color: var(--lb-c-2589FF); margin-bottom: 20px; text-transform: uppercase; }
+    .info-block h3 { font-family: var(--lb-font-display); font-size: 22px; color: var(--lb-c-111117); margin-top: 32px; margin-bottom: 12px; }
+    .info-block p { font-size: 16px; line-height: 1.7; color: var(--lb-c-25475C); margin-bottom: 16px; }
+    .info-block ul { margin-bottom: 20px; padding-left: 20px; color: var(--lb-c-25475C); }
+    .info-block li { margin-bottom: 10px; font-size: 16px; line-height: 1.6; }
+
+    /* Modal */
+    .lb-modal {
+      position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lb-modal.is-open { display: flex; }
+    .lb-modal__overlay { position: absolute; inset: 0; background: rgba(9, 9, 28, 0.65); }
+    .lb-modal__card {
+      position: relative; z-index: 1; width: min(420px, 100%); border-radius: 28px; padding: 32px 28px 28px;
+      background: linear-gradient(160deg, #2589FF 0%, #2A7AD9 55%, #1E6BC8 100%);
+      color: var(--lb-c-FFFFFF); text-align: center; box-shadow: 0 20px 50px rgba(9, 9, 28, 0.35);
+    }
+    .lb-modal__close {
+      position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+      background: rgba(9, 9, 28, 0.25); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .lb-modal__eyebrow { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .lb-modal__title { margin: 0 0 12px; font-family: var(--lb-font-display); font-size: clamp(28px, 5vw, 36px); font-weight: 700; text-transform: uppercase; }
+    .lb-modal__text { margin: 0 0 22px; font-size: 15px; line-height: 1.45; }
+    .lb-modal__btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 28px;
+      border-radius: 999px; background: var(--lb-c-06060C); color: var(--lb-c-FFFFFF); font-size: 15px;
+      text-transform: uppercase; text-decoration: none; transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .lb-modal__btn:hover { transform: translateY(-1px); filter: brightness(1.15); }
 
     .floating-chest {
       position: fixed; bottom: 20px; right: 20px; width: 64px; height: 64px; z-index: 999;
@@ -251,176 +285,137 @@
 
     <main class="page__main" id="top">
       
-      <!-- ═══ Hero Секция ═══ -->
+      <!-- ═══ Hero Секция с Лого ═══ -->
       <section class="section section--tight">
+        <div class="lb-hero-welcome">
+          <div class="lb-hero-welcome__glow" aria-hidden="true"></div>
+          <img class="lb-hero-welcome__logo" src="images/logo.png" alt="Казино Лаки Бир Геймс" width="200" height="200" fetchpriority="high" decoding="async" />
+          <h1 class="lb-hero-welcome__title">
+            <span class="lb-hero-welcome__title-blue">Казино Лаки Бир</span>
+            <span class="lb-hero-welcome__title-dark">Официальный сайт Lucky Bear Games</span>
+          </h1>
+          <p class="lb-hero-welcome__text"><strong>Казино Лаки Бир</strong> (Lucky Bear Games) — это современная игровая платформа с моментальными выплатами. Здесь вы найдете более 5000 слотов, live-дилеров и краш-игры. Приветственный пакет до <strong>500%</strong> и кэшбэк для всех игроков.</p>
+          <div class="lb-hero-welcome__buttons">
+            <a class="lb-hero-welcome__btn lb-hero-welcome__btn--fill" href="https://megaplay333.xyz/5f7Aw7" title="Играть в Казино Лаки Бир">Играть сейчас</a>
+            <a class="lb-hero-welcome__btn lb-hero-welcome__btn--outline" href="games.html" title="Игры Казино Лаки Бир">Посмотреть игры</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Карусель Игр ═══ -->
+      <section class="section section--games" id="games" aria-labelledby="games-title">
+        <h2 class="lb-sr-only" id="games-title">Игры Казино Лаки Бир — топ слотов</h2>
+        <div class="lb-slider-equal">
+          <div class="lb-slider-equal__track">
+            <div class="lb-slider-equal__group">
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Crazy Time"><img class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" width="160" height="160" /></a>
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Mines"><img class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" width="160" height="160" /></a>
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Tower Rush"><img class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" width="160" height="160" /></a>
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Anubis Wrath"><img class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" width="160" height="160" /></a>
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Wild Bounty"><img class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" width="160" height="160" /></a>
+              <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" title="Speed Roulette"><img class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" width="160" height="160" /></a>
+            </div>
+            <div class="lb-slider-equal__group" aria-hidden="true">
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" /></a>
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" /></a>
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" /></a>
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" /></a>
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" /></a>
+               <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img width="160" height="160" class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Бонусы ═══ -->
+      <section class="section" id="bonus" aria-label="Бонусы">
+        <div class="lb-bonus-light">
+          <h2 class="lb-bonus-light__title">
+            <span class="lb-bonus-light__title-dark">Бонусы </span><span class="lb-bonus-light__title-blue">Казино Лаки Бир</span>
+          </h2>
+          <p class="lb-bonus-light__lead">Приветственный пакет растёт с каждым депозитом. Забирай до 500% и фриспины.</p>
+          <div class="lb-bonus-light__card">
+            <h3 class="lb-bonus-light__card-title">До 500% + 250 FS</h3>
+            <div class="lb-bonus-light__steps">
+              <div class="lb-bonus-light__step lb-bonus-light__step--active">
+                <p class="lb-bonus-light__step-top">1 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-open.png" alt="Бонус" />
+                <p class="lb-bonus-light__step-bottom">до 500%</p>
+                <span class="lb-bonus-light__step-fs">стартовый</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">2 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Бонус" />
+                <p class="lb-bonus-light__step-bottom">до 150%</p>
+                <span class="lb-bonus-light__step-fs">к пополнению</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">3 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Бонус" />
+                <p class="lb-bonus-light__step-bottom">до 100%</p>
+                <span class="lb-bonus-light__step-fs">+ 50 FS</span>
+              </div>
+              <div class="lb-bonus-light__step">
+                <p class="lb-bonus-light__step-top">4 депозит</p>
+                <img width="130" height="130" class="lb-bonus-light__step-icon" src="images/chest-closed.png" alt="Бонус" />
+                <p class="lb-bonus-light__step-bottom">до 50%</p>
+                <span class="lb-bonus-light__step-fs">+ 200 FS</span>
+              </div>
+            </div>
+            <div class="lb-bonus-light__btn-wrap">
+              <a class="lb-bonus-light__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус Казино Лаки Бир">Забрать бонус</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Разделы ═══ -->
+      <section class="section" id="razdely" aria-labelledby="hub-title">
         <div class="container">
-          <div class="hero-section">
-            <h1 class="hero-title">Lucky Bear Официальный Сайт</h1>
-            <p class="hero-desc">Добро пожаловать в <strong>Lucky Bear Premier</strong> — лицензионное казино с логотипом медведя, где каждый игрок находит надежность, скорость и честность. Мы предлагаем лучший игровой опыт в 2026 году.</p>
-            <a href="https://megaplay333.xyz/5f7Aw7" class="lb-header-pill__btn" style="height: 52px; padding: 0 36px; font-size: 18px;">Начать Игру</a>
+          <h2 class="hub__h2" id="hub-title"><span class="lb-seo__title-dark">Разделы </span><span class="lb-seo__title-blue">Казино Лаки Бир</span></h2>
+          <div class="hub">
+            <a href="bonus.html" title="Lucky Bear бонус: до 500%"><strong>Бонус</strong><small>Lucky Bear бонус: до 500%</small></a>
+            <a href="https://megaplay333.xyz/5f7Aw7" title="Lucky Bear вход"><strong>Вход</strong><small>казино вход: личный кабинет</small></a>
+            <a href="mirror.html" title="Lucky Bear зеркало"><strong>Зеркало</strong><small>Lucky Bear рабочее зеркало</small></a>
+            <a href="https://megaplay333.xyz/5f7Aw7" title="Lucky Bear регистрация"><strong>Регистрация</strong><small>клуб регистрация: создать аккаунт</small></a>
+            <a href="https://megaplay333.xyz/5f7Aw7" title="Lucky Bear вывод"><strong>Вывод</strong><small>Lucky Bear вывод средств</small></a>
+            <a href="https://megaplay333.xyz/5f7Aw7" title="Lucky Bear отзывы"><strong>Отзывы</strong><small>казино отзывы: что пишут игроки</small></a>
+            <a href="games.html" title="Lucky Bear игры"><strong>Игры</strong><small>Lucky Bear игры: слоты, live</small></a>
+            <a href="app.html" title="Lucky Bear приложение"><strong>Приложение</strong><small>Lucky Bear скачать: APK и iOS</small></a>
+            <a href="https://megaplay333.xyz/5f7Aw7" title="Контакты Lucky Bear"><strong>Контакты</strong><small>Связь с поддержкой Lucky Bear</small></a>
           </div>
+        </div>
+      </section>
 
-          <!-- Карусель Игр -->
-          <div class="lb-slider-equal">
-            <div class="lb-slider-equal__track">
-              <div class="lb-slider-equal__group">
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" /></a>
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" /></a>
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" /></a>
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" /></a>
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" /></a>
-                <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item"><img class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" /></a>
-              </div>
-              <div class="lb-slider-equal__group" aria-hidden="true">
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/crazy-time.jpg" alt="Crazy Time" loading="lazy" /></a>
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/mines.jpg" alt="Mines" loading="lazy" /></a>
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/tower-rush.jpg" alt="Tower Rush" loading="lazy" /></a>
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/anubis-wrath.jpg" alt="Anubis Wrath" loading="lazy" /></a>
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/wild-bounty-snowdown.jpg" alt="Wild Bounty" loading="lazy" /></a>
-                 <a href="https://megaplay333.xyz/5f7Aw7" class="lb-slider-equal__item" tabindex="-1"><img class="lb-slider-equal__media" src="images/speed-roulette.jpg" alt="Speed Roulette" loading="lazy" /></a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Блок 1: Преимущества -->
-          <div class="feature-grid">
-            <div class="feature-card">
-              <div class="feature-icon">🚀</div>
-              <h3 class="feature-title">Мгновенные Выплаты</h3>
-              <p class="feature-text">Казино с быстрым выводом средств. Мы обрабатываем заявки за 15 минут через СБП, карты и криптовалюту.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🛡️</div>
-              <h3 class="feature-title">Лицензия и Защита</h3>
-              <p class="feature-text">Лакибир лицензионное казино гарантирует безопасность данных и честность каждого спина благодаря сертифицированному ГСЧ.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-icon">🎁</div>
-              <h3 class="feature-title">Щедрые Бонусы</h3>
-              <p class="feature-text">Получи lucky bear бонус за регистрацию без депозита и приветственные 200% на первый счет. Актуальные промокоды всегда здесь.</p>
-            </div>
-          </div>
-
-          <!-- Блок 2: О Проекте -->
+      <!-- ═══ Огромный SEO Текст ═══ -->
+      <section class="section">
+        <div class="container">
           <div class="info-block">
-            <h2>Что такое Lucky Bear Premier?</h2>
-            <p><strong>Lucky Bear Casino</strong> — это современная платформа для азартных развлечений, которая завоевала доверие тысяч игроков благодаря своей прозрачности и высокому уровню сервиса. В отличие от многих аналогов, мы делаем упор на долгосрочные отношения с пользователями, предлагая стабильный доступ через рабочее зеркало лаки бир и круглосуточную поддержку.</p>
-            <p>Наше казино с логотипом медведя стало символом надежности в индустрии. Мы сотрудничаем только с проверенными провайдерами, такими как Pragmatic Play, Evolution и Hacksaw Gaming, чтобы предоставить вам доступ к лучшим игровым автоматам luckybear casino и live-играм с реальными дилерами.</p>
-            <ul>
-              <li>Более 5000 сертифицированных игр в каталоге.</li>
-              <li>Круглосуточная поддержка через lucky bear телеграм бот.</li>
-              <li>Высокий рейтинг казино lucky bear среди независимых экспертов.</li>
-              <li>Удобная lucky bear casino мобильная версия для игры в пути.</li>
-            </ul>
-          </div>
-
-          <!-- Блок 3: Регистрация и Вход -->
-          <div class="info-block">
-            <h2>Регистрация и Вход в Lucky Bear</h2>
-            <p>Процесс создания аккаунта в <strong>лаки бир</strong> максимально упрощен. Вы можете пройти luckybear регистрацию в один клик, используя свои данные из социальных сетей, или выбрать классический способ через email. Это открывает доступ к личному кабинету, где хранятся ваши бонусы и история транзакций.</p>
-            <p>Для обеспечения безопасности мы рекомендуем использовать двухфакторную аутентификацию при входе. Если вы забудете пароль, система lucky bear восстановление пароля поможет быстро вернуть доступ к аккаунту через привязанную почту или телефон. Помните, что один пользователь может иметь только один аккаунт в соответствии с правилами платформы.</p>
-            <p>После регистрации вам станут доступны все функции сайта, включая участие в турнирах, активацию купонов и общение с личным менеджером казино, если вы достигнете высокого статуса в программе лояльности.</p>
-          </div>
-
-          <!-- Блок 4: Игровой Ассортимент -->
-          <div class="info-block">
-            <h2>Игры и Провайдеры</h2>
-            <p>Каталог <strong>игровые автоматы luckybear casino</strong> включает в себя тысячи наименований. От классических фруктовых слотов до современных видео-игр с механикой Megaways. Особое внимание уделяется разделу live-казино, где вы можете сыграть в лаки бир баккара онлайн, рулетку и блэкджек с живыми дилерами.</p>
-            <p>Мы регулярно обновляем коллекцию, добавляя lucky bear новые слоты 2026 года. Среди самых популярных категорий:</p>
-            <ul>
-              <li>Слоты с джекпотом: шанс выиграть крупную сумму одним спином.</li>
-              <li>Краш-игры: динамичные режимы вроде Aviator и Mines.</li>
-              <li>Настольные игры: poker, baccarat и blackjack для ценителей классики.</li>
-              <li>Luckybear слоты с высоким RTP: игры с теоретическим возвратом выше 96%.</li>
-            </ul>
-            <p>Каждая игра проходит строгий аудит на честность, что подтверждается сертификатами от международных лабораторий. Вы можете быть уверены, что результат каждого спина случаен и не поддается влиянию извне.</p>
-          </div>
-
-          <!-- Блок 5: Финансы и Выводы -->
-          <div class="info-block">
-            <h2>Финансовые Операции и Вывод Средств</h2>
-            <p>Мы понимаем, как важно для игрока быстро получить свой выигрыш. Именно поэтому <strong>лаки бир вывод на СБП</strong> и банковские карты происходит в рекордные сроки. Минимальная сумма вывода зависит от выбранной системы, но мы стремимся сделать пороги входа и выхода максимально комфортными.</p>
-            <p>Для тех, кто предпочитает анонимность, доступен lucky bear вывод USDT и других криптовалют. Все транзакции защищены современным протоколом шифрования. Перед первым крупным выводом может потребоваться лакибир подтверждение личности — это стандартная процедура, требующаяся всем лицензионным площадкам для борьбы с отмыванием денег.</p>
-            <p>Мы поддерживаем множество платежных методов, включая популярные электронные кошельки и прямые банковские переводы. Комиссия со стороны казино отсутствует, однако ваш банк может взимать свою плату за обработку транзакции.</p>
-          </div>
-
-          <!-- Блок 6: Мобильное Приложение -->
-          <div class="info-block">
-            <h2>Мобильное Приложение и Доступ</h2>
-            <p>Играйте где угодно с <strong>лаки бир приложение для андроид</strong> и iOS. Наше ПО оптимизировано для слабых устройств и нестабильного интернета. Если основной сайт недоступен, используйте luckybear актуальное зеркало, ссылка на которое всегда есть в нашем Telegram-канале.</p>
-            <p>Мобильная версия сохраняет весь функционал десктопа: от активации купон lucky bear до участия в турнирах. Скачивание apk файла безопасно и не требует сложных настроек телефона. Вы также можете добавить ярлык сайта на главный экран, что сделает доступ к игре еще быстрее.</p>
-          </div>
-
-          <!-- Блок 7: Сравнение с Конкурентами -->
-          <div class="info-block">
-            <h2>Почему выбирают Lucky Bear Premier?</h2>
-            <table class="comparison-table">
-              <thead>
-                <tr>
-                  <th>Критерий</th>
-                  <th>Lucky Bear Premier</th>
-                  <th>Обычные Казино</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Скорость вывода</td>
-                  <td>До 15 минут</td>
-                  <td>От 24 часов до 3 дней</td>
-                </tr>
-                <tr>
-                  <td>Бонусы</td>
-                  <td>До 500% + Фриспины</td>
-                  <td>Стандартные 100%</td>
-                </tr>
-                <tr>
-                  <td>Поддержка</td>
-                  <td>24/7 в чате и Telegram</td>
-                  <td>Только Email</td>
-                </tr>
-                <tr>
-                  <td>Лицензия</td>
-                  <td>Официальная международная</td>
-                  <td>Часто отсутствует</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Блок 8: Безопасность и Ответственная Игра -->
-          <div class="info-block">
-            <h2>Безопасность и Ответственная Игра</h2>
-            <p>Мы заботимся о своих игроках. На сайте предусмотрены инструменты для самоограничения: установка лимитов на депозиты и ставки. Если вы чувствуете, что игра выходит из-под контроля, вы можете временно заблокировать аккаунт или обратиться в службу поддержки.</p>
-            <p>Наша система безопасности постоянно мониторит подозрительную активность, защищая ваш luckybear личный кабинет от несанкционированного доступа. Используйте только официальные каналы связи, такие как luckybear tg, чтобы избежать фишинга.</p>
-          </div>
-
-          <!-- Огромный SEO Текст -->
-          <div class="info-block">
-            <h2>Подробный Обзор Возможностей Казино</h2>
-            <p>В мире онлайн-гемблинга <strong>Lucky Bear</strong> занимает особое место. Это не просто очередная площадка, а целая экосистема для любителей азарта. Начнем с того, что лаки бир официальный сайт работает на основе передовых технологий, обеспечивая плавную работу даже при высокой нагрузке серверов.</p>
+            <h2>Подробный Обзор Возможностей Казино Lucky Bear Premier</h2>
+            <p>В мире онлайн-гемблинга <strong>Lucky Bear</strong> занимает особое место. Это не просто очередная площадка, а целая экосистема для любителей азарта. Начнем с того, что лаки бир официальный сайт работает на основе передовых технологий, обеспечивая плавную работу даже при высокой нагрузке серверов. Мы стремимся быть лучшим казино с логотипом медведя, предлагая уникальный пользовательский опыт.</p>
             
-            <h3>Ассортимент Развлечений</h3>
+            <h3>Ассортимент Развлечений и Провайдеры</h3>
             <p>Когда вы заходите в раздел игр, вас встречает огромное разнообразие. Здесь можно найти как ретро-слоты, так и ультрасовременные релизы. Многие игроки отмечают, что luckybear casino играть онлайн намного комфортнее, чем на других ресурсах, благодаря удобной навигации и фильтрам. Вы можете сортировать игры по провайдерам, популярности или наличию джекпота.</p>
-            <p>Особой популярностью пользуются live-игры. Лаки бир игры с живым дилером позволяют почувствовать атмосферу настоящего казино, не выходя из дома. Профессиональные крупье проводят партии в рулетку, блэкджек и баккару в режиме реального времени, что добавляет элемент социального взаимодействия.</p>
+            <p>Особой популярностью пользуются live-игры. Лаки бир игры с живым дилером позволяют почувствовать атмосферу настоящего казино, не выходя из дома. Профессиональные крупье проводят партии в рулетку, блэкджек и баккару в режиме реального времени. Среди топовых провайдеров стоит отметить Pragmatic Play, Evolution Gaming и Hacksaw, чьи lucky bear новые слоты 2026 года уже доступны в нашем каталоге.</p>
             
-            <h3>Бонусная Политика</h3>
+            <h3>Бонусная Политика и Промокоды</h3>
             <p>Одной из главных причин популярности является щедрая бонусная программа. Новый игрок может рассчитывать на lucky bear приветственный бонус 200%, который значительно увеличивает стартовый банкролл. Кроме того, регулярные участники получают лакибир бонус за пополнение счета и участвуют в еженедельных розыгрышах. Не забывайте использовать lucky bear промокод 2026 при регистрации, чтобы получить дополнительные преимущества.</p>
-            <p>Для самых активных игроков разработана VIP-программа. Повышая свой уровень, вы получаете доступ к эксклюзивным подаркам, увеличенным лимитам на вывод и персональному менеджеру. Лаки бир еженедельный бонус становится все более выгодным по мере вашего продвижения по лестнице лояльности.</p>
+            <p>Для самых активных игроков разработана VIP-программа. Повышая свой уровень, вы получаете доступ к эксклюзивным подаркам, увеличенным лимитам на вывод и персональному менеджеру. Лаки бир еженедельный бонус становится все более выгодным по мере вашего продвижения по лестнице лояльности. Также доступны luckybear бонусы без депозита для тестирования новых игр.</p>
             
-            <h3>Техническая Поддержка</h3>
+            <h3>Техническая Поддержка и Безопасность</h3>
             <p>Если у вас возникли вопросы, команда поддержки готова помочь 24 часа в сутки. Вы можете связаться с ними через чат на сайте или написать в lucky bear тг бот. Специалисты помогут решить любые проблемы, от технических сбоев до вопросов по верификации. Мы ценим ваше время и стараемся давать ответы максимально оперативно.</p>
+            <p>Наша система безопасности постоянно мониторит подозрительную активность, защищая ваш luckybear личный кабинет от несанкционированного доступа. Используйте только официальные каналы связи, такие как luckybear tg, чтобы избежать фишинга. Лакибир лицензионное казино гарантирует честность каждого спина благодаря сертифицированному генератору случайных чисел.</p>
             
-            <h3>Доступность и Зеркала</h3>
+            <h3>Доступность и Мобильность</h3>
             <p>К сожалению, иногда провайдеры блокируют доступ к азартным сайтам. Но это не проблема для наших пользователей. Рабочее зеркало лакибир позволяет обойти любые ограничения и продолжить игру без потери прогресса. Ссылки на актуальные зеркала публикуются в наших официальных соцсетях и рассылках.</p>
-            <p>Мы также рекомендуем скачать лаки бир приложение для андроид или использовать PWA-версию для iOS. Это обеспечит стабильный доступ к платформе даже в случае проблем с основным доменом. Лаки бир мобильное приложение скачать можно прямо с нашего сайта, процесс установки занимает всего пару минут.</p>
+            <p>Мы также рекомендуем скачать лаки бир приложение для андроид или использовать PWA-версию для iOS. Это обеспечит стабильный доступ к платформе даже в случае проблем с основным доменом. Лаки бир мобильное приложение скачать можно прямо с нашего сайта, процесс установки занимает всего пару минут. Lucky bear casino мобильная версия полностью адаптирована под сенсорные экраны.</p>
             
-            <h3>Честность и Лицензия</h3>
-            <p>Вопрос доверия является ключевым в индустрии. Лакибир лицензионное казино работает в строгом соответствии с международными стандартами. Все наши игры используют сертифицированный генератор случайных чисел (ГСЧ), что исключает возможность манипуляции результатами. Вы можете проверить честность любого спина прямо в интерфейсе игры.</p>
-            <p>Многие пользователи оставляют положительные lucky bear отзывы, отмечая именно прозрачность нашей работы. Мы никогда не задерживаем выплаты без причины и всегда открыты к диалогу с игроками. Если вы сомневаетесь, прочитайте luckybear честный обзор на независимых форумах — репутация говорит сама за себя.</p>
+            <h3>Финансовые Операции</h3>
+            <p>Мы понимаем, как важно для игрока быстро получить свой выигрыш. Именно поэтому <strong>лаки бир вывод на СБП</strong> и банковские карты происходит в рекордные сроки. Минимальная сумма вывода зависит от выбранной системы, но мы стремимся сделать пороги входа и выхода максимально комфортными. Для тех, кто предпочитает анонимность, доступен lucky bear вывод USDT и других криптовалют.</p>
+            <p>Все транзакции защищены современным протоколом шифрования. Перед первым крупным выводом может потребоваться лакибир подтверждение личности — это стандартная процедура, требующаяся всем лицензионным площадкам. Мы поддерживаем множество платежных методов, включая популярные электронные кошельки и прямые банковские переводы.</p>
             
-            <p>Выбирая <strong>Lucky Bear Premier</strong>, вы выбираете качество, надежность и честность. Присоединяйтесь к сообществу довольных игроков и откройте для себя мир настоящего азарта уже сегодня!</p>
+            <p>Выбирая <strong>Lucky Bear Premier</strong>, вы выбираете качество, надежность и честность. Присоединяйтесь к сообществу довольных игроков и откройте для себя мир настоящего азарта уже сегодня! Читайте lucky bear отзывы реальные игроков, чтобы убедиться в нашей репутации.</p>
           </div>
-
         </div>
       </section>
 
@@ -433,6 +428,18 @@
       <p class="lb-footer-center__copy"><a href="https://megaplay333.xyz/5f7Aw7">Официальный сайт Казино Лаки Бир</a></p>
       <p class="lb-footer-center__copy">© 2026 Lucky Bear Games. Все права защищены. 18+</p>
     </footer>
+  </div>
+
+  <!-- ═══ Модалка ═══ -->
+  <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
+    <div class="lb-modal__overlay" data-lb-modal-close></div>
+    <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
+      <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
+      <p class="lb-modal__eyebrow">Бонус для новых игроков</p>
+      <h2 class="lb-modal__title" id="lb-bonus-title">+500% и 250 FS</h2>
+      <p class="lb-modal__text">Зарегистрируйтесь в Lucky Bear и пополните счёт — приветственный пакет активируется в кассе, фриспины начислятся сразу.</p>
+      <a class="lb-modal__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус Lucky Bear">Забрать бонус</a>
+    </div>
   </div>
 
   <!-- ═══ Плавающая кнопка Сундук ═══ -->
