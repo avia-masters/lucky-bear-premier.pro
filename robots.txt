@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Allow: /bonus.html
+Allow: /games.html
+Allow: /app.html
+Allow: /mirror.html
+Allow: /reviews.html
+Allow: /faq.html
+Allow: /contacts.html
+
+Disallow: /images/
+Disallow: /*?*
+
+Sitemap: https://lucky-bear-premier.pro/sitemap.xml
+
+Host: lucky-bear-premier.pro
